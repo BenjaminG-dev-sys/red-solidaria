@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Necesidades{% endblock %}
+{% block contenido %}
+<h1>Necesidades de las organizaciones</h1>
+{% include "_filtros.html" %}
+{% for n in necesidades %}
+<article class="tarjeta urgencia-{{ n.urgencia }}">
+  <h3>{{ n.titulo }}</h3>
+  <p class="meta">{{ CATEGORIAS[n.categoria] }} · {{ n.cantidad }} {{ n.unidad }} · {{ n.zona }} · Urgencia {{ URGENCIAS[n.urgencia] | lower }}</p>
+  {% if n.descripcion %}<p>{{ n.descripcion }}</p>{% endif %}
+  <p class="meta">{{ n.organizacion }} ({{ TIPOS_ORGANIZACION[n.tipo_organizacion] }})</p>
+</article>
+{% else %}
+<p class="vacio">No hay necesidades abiertas con esos filtros.</p>
+{% endfor %}
+<p><a class="boton" href="{{ url_for('red.oferta_nueva') }}">Puedo ayudar: publicar una donación</a></p>
+{% endblock %}

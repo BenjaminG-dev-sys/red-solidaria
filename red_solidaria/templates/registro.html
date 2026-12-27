@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Unirme{% endblock %}
+{% block contenido %}
+<h1>Unirme a la red</h1>
+{% set rol = datos.rol or request.args.rol or 'donante' %}
+<form method="post" class="formulario">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <fieldset>
+    <legend>Quiero…</legend>
+    <label class="opcion"><input type="radio" name="rol" value="donante" {% if rol == 'donante' %}checked{% endif %}> Donar (persona, empresa, restaurante, tienda)</label>
+    <label class="opcion"><input type="radio" name="rol" value="organizacion" {% if rol == 'organizacion' %}checked{% endif %}> Recibir para una organización (fundación, comedor, albergue…)</label>
+  </fieldset>
+  <label>Nombre visible (tu nombre, el de tu negocio o el de tu organización) <input name="nombre" maxlength="120" required value="{{ datos.nombre or '' }}"></label>
+  <label>Correo <input name="correo" type="email" maxlength="200" required value="{{ datos.correo or '' }}"></label>
+  <label>Contraseña (mínimo 8 caracteres) <input name="clave" type="password" minlength="8" required></label>
+  <label>Zona de Quito
+    <select name="zona" required>{% for zona in ZONAS %}<option {% if datos.zona == zona %}selected{% endif %}>{{ zona }}</option>{% endfor %}</select>
+  </label>
+  <label>Tipo de organización (solo si recibes)
+    <select name="tipo_organizacion">{% for clave, nombre in TIPOS_ORGANIZACION.items() %}<option value="{{ clave }}" {% if datos.tipo_organizacion == clave %}selected{% endif %}>{{ nombre }}</option>{% endfor %}</select>
+  </label>
+  <label class="opcion"><input type="checkbox" name="acepto" value="si" required> He leído y acepto la <a href="{{ url_for('red.privacidad') }}" target="_blank">política de privacidad</a></label>
+  <button>Crear cuenta</button>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+<label>Título <input name="titulo" maxlength="120" required value="{{ datos.titulo or '' }}"></label>
+<label>Descripción <textarea name="descripcion" maxlength="1000">{{ datos.descripcion or '' }}</textarea></label>
+<label>Categoría
+  <select name="categoria" required>
+    {% for clave, nombre in CATEGORIAS.items() %}<option value="{{ clave }}" {% if datos.categoria == clave %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+  </select>
+</label>
+<div class="fila">
+  <label>Cantidad <input name="cantidad" type="number" min="1" max="100000" required value="{{ datos.cantidad or 1 }}"></label>
+  <label>Unidad <input name="unidad" maxlength="30" placeholder="kg, cajas, prendas…" value="{{ datos.unidad or '' }}"></label>
+</div>
+<label>Zona de Quito
+  <select name="zona" required>
+    {% for zona in ZONAS %}<option {% if datos.zona == zona %}selected{% endif %}>{{ zona }}</option>{% endfor %}
+  </select>
+</label>

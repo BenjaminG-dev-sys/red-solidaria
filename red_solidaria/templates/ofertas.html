@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Donaciones disponibles{% endblock %}
+{% block contenido %}
+<h1>Donaciones disponibles</h1>
+{% include "_filtros.html" %}
+{% for o in ofertas %}
+<article class="tarjeta">
+  <h3>{{ o.titulo }}</h3>
+  <p class="meta">{{ CATEGORIAS[o.categoria] }} · {{ o.cantidad }} {{ o.unidad }} · {{ o.zona }}{% if o.caduca %} · Sirve hasta {{ o.caduca }}{% endif %}</p>
+  {% if o.descripcion %}<p>{{ o.descripcion }}</p>{% endif %}
+  <p class="meta">Dona: {{ o.donante }}</p>
+  {% if g.usuario and g.usuario.rol == 'organizacion' and g.usuario.verificada and o.donante_id != g.usuario.id %}
+  <form method="post" action="{{ url_for('red.reservar', oferta_id=o.id) }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><button>Reservar para mi organización</button>
+  </form>
+  {% endif %}
+</article>
+{% else %}
+<p class="vacio">No hay donaciones disponibles con esos filtros.</p>
+{% endfor %}
+{% endblock %}

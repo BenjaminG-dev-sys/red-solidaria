@@ -1,0 +1,39 @@
+:root { --verde: #1f7a4d; --verde-claro: #e7f4ec; --rojo: #b42318; --gris: #5b6470; --borde: #d9dee3; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d232a; background: #fafbfc; line-height: 1.5; }
+.barra { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: .8rem 1.2rem; background: #fff; border-bottom: 1px solid var(--borde); }
+.marca { font-weight: 700; color: var(--verde); text-decoration: none; font-size: 1.15rem; }
+nav { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
+nav a { color: #1d232a; text-decoration: none; }
+main { max-width: 900px; margin: 0 auto; padding: 1.2rem; }
+footer { text-align: center; color: var(--gris); padding: 2rem 1rem; font-size: .9rem; }
+h1 { font-size: 1.7rem; margin-top: .5rem; }
+.boton, button { display: inline-block; background: var(--verde); color: #fff; border: 0; border-radius: 8px; padding: .55rem 1rem; font-size: 1rem; cursor: pointer; text-decoration: none; }
+.boton.secundario, button.secundario { background: var(--verde-claro); color: var(--verde); }
+button.peligro { background: #fde8e7; color: var(--rojo); }
+button.enlace { background: none; color: #1d232a; padding: 0; }
+.en-linea { display: inline; }
+.aviso { background: var(--verde-claro); border-left: 4px solid var(--verde); padding: .7rem 1rem; border-radius: 6px; }
+.nota { color: var(--gris); font-size: .95rem; }
+.vacio { color: var(--gris); padding: 1rem 0; }
+.portada { padding: 1.5rem 0; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .8rem; margin: 1rem 0 2rem; }
+.cifras div { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 1rem; text-align: center; }
+.cifras strong { display: block; font-size: 2rem; color: var(--verde); }
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 1rem 1.2rem; margin: .8rem 0; }
+.tarjeta h3 { margin: 0 0 .3rem; }
+.urgencia-alta { border-left: 5px solid var(--rojo); }
+.meta { color: var(--gris); margin: .2rem 0; font-size: .95rem; }
+.puntaje { font-size: .85rem; background: var(--verde-claro); color: var(--verde); border-radius: 20px; padding: .1rem .6rem; margin-left: .4rem; }
+.motivos { margin: .4rem 0 .8rem; color: var(--gris); }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.formulario { display: grid; gap: .9rem; max-width: 560px; }
+.formulario label { display: grid; gap: .3rem; }
+.formulario label.opcion { display: flex; gap: .5rem; align-items: center; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+input, select, textarea { font: inherit; padding: .5rem; border: 1px solid var(--borde); border-radius: 6px; width: 100%; }
+input[type=checkbox], input[type=radio] { width: auto; }
+textarea { min-height: 90px; }
+fieldset { border: 1px solid var(--borde); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 1.5rem; }
+th, td { text-align: left; padding: .6rem; border-bottom: 1px solid var(--borde); vertical-align: top; }

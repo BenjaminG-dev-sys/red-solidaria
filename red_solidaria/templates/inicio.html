@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="portada">
+  <h1>Lo que a ti te sobra, a alguien le falta</h1>
+  <p>Restaurantes, empresas, tiendas y vecinos publican lo que pueden donar. Fundaciones, comedores,
+     albergues y organizaciones barriales verificadas publican lo que necesitan. La red sugiere
+     quién puede ayudar a quién, por cercanía y urgencia.</p>
+  <p>
+    <a class="boton" href="{{ url_for('red.oferta_nueva') }}">Quiero donar</a>
+    <a class="boton secundario" href="{{ url_for('red.registro') }}?rol=organizacion">Soy una organización</a>
+  </p>
+</section>
+<section class="cifras">
+  <div><strong>{{ totales.disponibles }}</strong><span>donaciones disponibles</span></div>
+  <div><strong>{{ totales.abiertas }}</strong><span>necesidades abiertas</span></div>
+  <div><strong>{{ totales.entregadas }}</strong><span>entregas hechas</span></div>
+  <div><strong>{{ totales.organizaciones }}</strong><span>organizaciones verificadas</span></div>
+</section>
+{% if impacto %}
+<section>
+  <h2>Impacto por categoría</h2>
+  <table>
+    <tr><th>Categoría</th><th>Entregas</th><th>Cantidad entregada</th></tr>
+    {% for fila in impacto %}<tr><td>{{ CATEGORIAS[fila.categoria] }}</td><td>{{ fila.entregas }}</td><td>{{ fila.cantidad }}</td></tr>{% endfor %}
+  </table>
+</section>
+{% endif %}
+<section>
+  <h2>Cómo funciona</h2>
+  <ol>
+    <li>Quien dona publica qué tiene, cuánto, en qué zona y hasta cuándo sirve.</li>
+    <li>Las organizaciones, verificadas por la administración, publican lo que necesitan.</li>
+    <li>La red sugiere las mejores parejas: misma categoría, cerca, urgente y antes de que caduque.</li>
+    <li>La organización reserva, ambos ven el correo del otro para coordinar, y el donante marca la entrega.</li>
+  </ol>
+  <p class="nota">Aquí no se publican datos de las personas que reciben la ayuda: solo trabajan las organizaciones que las atienden.</p>
+</section>
+{% endblock %}

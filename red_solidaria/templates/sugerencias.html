@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Sugerencias{% endblock %}
+{% block contenido %}
+<h1>Donaciones que le sirven a tu organización</h1>
+{% if not necesidades %}
+<p class="vacio">Publica una necesidad para recibir sugerencias. <a href="{{ url_for('red.necesidad_nueva') }}">Publicar necesidad</a></p>
+{% endif %}
+{% for s, o, n in sugerencias %}
+<article class="tarjeta">
+  <h3>{{ o.titulo }} <span class="puntaje">{{ (s.puntaje * 100) | round | int }}% de coincidencia</span></h3>
+  <p class="meta">Para tu necesidad: {{ n.titulo }}</p>
+  <p class="meta">{{ o.cantidad }} {{ o.unidad }} · {{ o.zona }}{% if o.caduca %} · Sirve hasta {{ o.caduca }}{% endif %} · Dona: {{ o.donante }}</p>
+  <ul class="motivos">{% for m in s.motivos %}<li>{{ m }}</li>{% endfor %}</ul>
+  <form method="post" action="{{ url_for('red.reservar', oferta_id=o.id) }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="necesidad_id" value="{{ n.id }}">
+    <button>Reservar</button>
+  </form>
+</article>
+{% else %}
+{% if necesidades %}<p class="vacio">Todavía no hay donaciones que coincidan. Vuelve pronto.</p>{% endif %}
+{% endfor %}
+{% endblock %}

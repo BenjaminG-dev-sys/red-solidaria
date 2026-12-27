@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Red Solidaria{% endblock %} · Red Solidaria Quito</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="{{ url_for('red.inicio') }}">🤝 Red Solidaria</a>
+  <nav>
+    <a href="{{ url_for('red.ofertas') }}">Donaciones</a>
+    <a href="{{ url_for('red.necesidades') }}">Necesidades</a>
+    {% if g.usuario %}
+      {% if g.usuario.rol == 'organizacion' and g.usuario.verificada %}<a href="{{ url_for('red.sugerencias') }}">Sugerencias</a>{% endif %}
+      {% if g.usuario.rol == 'admin' %}<a href="{{ url_for('red.admin') }}">Administración</a>{% endif %}
+      <a href="{{ url_for('red.panel') }}">Mi panel</a>
+      <form method="post" action="{{ url_for('red.salir') }}" class="en-linea">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="enlace">Salir</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('red.entrar') }}">Entrar</a>
+      <a class="boton" href="{{ url_for('red.registro') }}">Unirme</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for mensaje in get_flashed_messages() %}<p class="aviso">{{ mensaje }}</p>{% endfor %}
+  {% block contenido %}{% endblock %}
+</main>
+<footer>
+  Proyecto de código abierto para la comunidad de Quito ·
+  <a href="{{ url_for('red.privacidad') }}">Política de privacidad</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Administración{% endblock %}
+{% block contenido %}
+<h1>Organizaciones por verificar</h1>
+<p class="nota">Antes de verificar, confirma que la organización existe y atiende a la población que dice (por ejemplo, con una llamada o su registro oficial).</p>
+{% for u in pendientes %}
+<article class="tarjeta">
+  <h3>{{ u.nombre }}</h3>
+  <p class="meta">{{ TIPOS_ORGANIZACION[u.tipo_organizacion] }} · {{ u.zona }} · {{ u.correo }} · Registrada el {{ u.creado_en }}</p>
+  <form method="post" action="{{ url_for('red.verificar', uid=u.id) }}" class="en-linea"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Verificar</button></form>
+  <form method="post" action="{{ url_for('red.rechazar', uid=u.id) }}" class="en-linea"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="peligro">Rechazar</button></form>
+</article>
+{% else %}
+<p class="vacio">No hay organizaciones pendientes.</p>
+{% endfor %}
+{% endblock %}

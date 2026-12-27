@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block titulo %}Mi panel{% endblock %}
+{% block contenido %}
+<h1>Hola, {{ g.usuario.nombre }}</h1>
+{% if g.usuario.rol == 'organizacion' and not g.usuario.verificada %}
+<p class="aviso">Tu organización está en revisión. Cuando la administración la verifique podrás publicar necesidades y reservar donaciones.</p>
+{% endif %}
+<p>
+  <a class="boton" href="{{ url_for('red.oferta_nueva') }}">Publicar una donación</a>
+  {% if g.usuario.rol == 'organizacion' and g.usuario.verificada %}
+  <a class="boton secundario" href="{{ url_for('red.necesidad_nueva') }}">Publicar una necesidad</a>
+  <a class="boton secundario" href="{{ url_for('red.sugerencias') }}">Ver sugerencias</a>
+  {% endif %}
+</p>
+
+{% macro acciones(ruta, id, texto, clase='') %}
+<form method="post" action="{{ url_for(ruta, oferta_id=id) }}" class="en-linea">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><button class="{{ clase }}">{{ texto }}</button>
+</form>
+{% endmacro %}
+
+{% if mis_ofertas %}
+<h2>Mis donaciones</h2>
+<table>
+  <tr><th>Donación</th><th>Estado</th><th></th></tr>
+  {% for o in mis_ofertas %}
+  <tr>
+    <td>{{ o.titulo }}<br><small>{{ o.cantidad }} {{ o.unidad }} · {{ o.zona }}</small></td>
+    <td>{% if o.estado == 'reservada' %}Reservada por {{ o.org_nombre }}<br><small>Coordina en: {{ o.org_correo }}</small>{% elif o.estado == 'entregada' %}Entregada ✅{% else %}Disponible{% endif %}</td>
+    <td>
+      {% if o.estado == 'reservada' %}{{ acciones('red.oferta_entregada', o.id, 'Marcar entregada') }}{{ acciones('red.liberar', o.id, 'Liberar', 'secundario') }}{% endif %}
+      {% if o.estado != 'entregada' %}{{ acciones('red.oferta_eliminar', o.id, 'Eliminar', 'peligro') }}{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if reservas %}
+<h2>Donaciones que reservé</h2>
+<table>
+  <tr><th>Donación</th><th>Estado</th><th></th></tr>
+  {% for o in reservas %}
+  <tr>
+    <td>{{ o.titulo }}<br><small>{{ o.cantidad }} {{ o.unidad }} · {{ o.zona }}</small></td>
+    <td>{% if o.estado == 'entregada' %}Recibida ✅{% else %}Por recoger · Coordina con {{ o.donante }}: {{ o.donante_correo }}{% endif %}</td>
+    <td>{% if o.estado == 'reservada' %}{{ acciones('red.liberar', o.id, 'Ya no la necesito', 'secundario') }}{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if mis_necesidades %}
+<h2>Mis necesidades</h2>
+<table>
+  <tr><th>Necesidad</th><th>Estado</th><th></th></tr>
+  {% for n in mis_necesidades %}
+  <tr>
+    <td>{{ n.titulo }}<br><small>{{ n.cantidad }} {{ n.unidad }} · urgencia {{ URGENCIAS[n.urgencia] | lower }}</small></td>
+    <td>{{ 'Abierta' if n.estado == 'abierta' else 'Cubierta ✅' }}</td>
+    <td>{% if n.estado == 'abierta' %}
+      <form method="post" action="{{ url_for('red.necesidad_cubierta', necesidad_id=n.id) }}" class="en-linea">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="secundario">Marcar cubierta</button>
+      </form>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h2>Mis datos</h2>
+<p><a href="{{ url_for('red.mis_datos') }}">Descargar mis datos (JSON)</a></p>
+<form method="post" action="{{ url_for('red.eliminar_cuenta') }}" onsubmit="return confirm('¿Seguro? Se borrará tu cuenta y todo lo que publicaste.')">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><button class="peligro">Eliminar mi cuenta</button>
+</form>
+{% endblock %}

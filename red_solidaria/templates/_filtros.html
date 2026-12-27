@@ -1,0 +1,11 @@
+<form method="get" class="filtros">
+  <select name="categoria">
+    <option value="">Todas las categorías</option>
+    {% for clave, nombre in CATEGORIAS.items() %}<option value="{{ clave }}" {% if request.args.categoria == clave %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+  </select>
+  <select name="zona">
+    <option value="">Todas las zonas</option>
+    {% for zona in ZONAS %}<option {% if request.args.zona == zona %}selected{% endif %}>{{ zona }}</option>{% endfor %}
+  </select>
+  <button>Filtrar</button>
+</form>

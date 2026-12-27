@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Publicar una donación{% endblock %}
+{% block contenido %}
+<h1>Publicar una donación</h1>
+<form method="post" class="formulario">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% include "_campos_publicacion.html" %}
+  <label>Sirve hasta (para alimentos o cosas que caducan) <input name="caduca" type="date" value="{{ datos.caduca or '' }}"></label>
+  <p class="nota">No pongas datos personales de nadie en el texto. El correo para coordinar se comparte solo con la organización que reserve.</p>
+  <button>Publicar</button>
+</form>
+{% endblock %}

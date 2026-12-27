@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Publicar una necesidad{% endblock %}
+{% block contenido %}
+<h1>Publicar una necesidad</h1>
+<form method="post" class="formulario">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% include "_campos_publicacion.html" %}
+  <label>Urgencia
+    <select name="urgencia">
+      {% for clave, nombre in URGENCIAS.items() %}<option value="{{ clave }}" {% if datos.urgencia == clave %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="nota">Describe la necesidad de forma general. No publiques nombres, fotos ni datos de las personas que atiendes, en especial de niñas y niños.</p>
+  <button>Publicar</button>
+</form>
+{% endblock %}
