@@ -10,6 +10,20 @@
     <a class="boton secundario" href="{{ url_for('red.registro') }}?rol=organizacion">Soy una organización</a>
   </p>
 </section>
+{% if rescatar %}
+<section class="rescate">
+  <h2>🍞 Por rescatar: caducan hoy o mañana</h2>
+  <p class="nota">Si nadie los reserva, se desperdician. La red sugiere a quién le sirven más.</p>
+  {% for r in rescatar %}
+  <article class="tarjeta">
+    <h3>{{ r.oferta.titulo }}</h3>
+    <p class="meta">{{ r.oferta.cantidad }} {{ r.oferta.unidad }} · {{ r.oferta.zona }} · Sirve hasta {{ r.oferta.caduca }} · Dona: {{ r.oferta.donante }}</p>
+    {% if r.necesidad %}<p>Le serviría a <strong>{{ r.necesidad.organizacion }}</strong> ({{ r.necesidad.titulo }}, {{ r.sugerencia.motivos[0] | lower }}).</p>{% endif %}
+    <a class="boton secundario" href="{{ enlace_whatsapp('Se puede rescatar: ' ~ r.oferta.titulo ~ ' en ' ~ r.oferta.zona ~ ', sirve hasta ' ~ r.oferta.caduca ~ '.', url_for('red.ofertas')) }}" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
 <section class="cifras">
   <div><strong>{{ totales.disponibles }}</strong><span>donaciones disponibles</span></div>
   <div><strong>{{ totales.abiertas }}</strong><span>necesidades abiertas</span></div>

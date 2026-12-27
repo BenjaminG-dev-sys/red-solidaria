@@ -186,3 +186,46 @@ def test_clave_secreta_estable(tmp_path):
     a = create_app(dict(config, SECRET_KEY=None))
     b = create_app(dict(config, SECRET_KEY=None))
     assert a.config["SECRET_KEY"] and a.config["SECRET_KEY"] == b.config["SECRET_KEY"]
+
+
+def test_rescate_de_comida_que_caduca(app, navegador, verificar):
+    from datetime import date, timedelta
+
+    donante = navegador()
+    donante.registrar("pan@ejemplo.ec")
+    manana = (date.today() + timedelta(days=1)).isoformat()
+    _publicar_oferta(donante, titulo="Pan de hoy", caduca=manana)
+    _publicar_oferta(donante, titulo="Arroz", caduca=(date.today() + timedelta(days=30)).isoformat())
+    org = navegador()
+    org.registrar("comedor@ejemplo.ec", rol="organizacion", nombre="Comedor Centro")
+    verificar("comedor@ejemplo.ec")
+    org.post("/necesidades/nueva", {"titulo": "Desayunos", "categoria": "alimentos", "cantidad": "50",
+                                    "zona": "La Mariscal", "urgencia": "alta"})
+    html = navegador().get("/").get_data(as_text=True)
+    assert "Por rescatar" in html
+    assert "Pan de hoy" in html and "Comedor Centro" in html
+    assert "Arroz" not in html.split("Por rescatar")[1].split("</section>")[0]
+    assert "https://wa.me/?text=" in html
+
+
+def test_compartir_por_whatsapp(navegador):
+    n = navegador()
+    n.registrar("a@ejemplo.ec")
+    _publicar_oferta(n, titulo="Chompas")
+    html = n.get("/ofertas").get_data(as_text=True)
+    assert "https://wa.me/?text=Donaci%C3%B3n%20disponible" in html
+    assert "Chompas" in html
+
+
+def test_api_publica_sin_correos(app, navegador, verificar):
+    import json
+
+    d = navegador()
+    d.registrar("secreto@ejemplo.ec", nombre="Panadería")
+    _publicar_oferta(d)
+    r = navegador().get("/api/ofertas")
+    assert r.headers["Access-Control-Allow-Origin"] == "*"
+    datos = json.loads(r.get_data(as_text=True))
+    assert datos[0]["titulo"] == "Pan del día" and datos[0]["donante"] == "Panadería"
+    assert "secreto@ejemplo.ec" not in r.get_data(as_text=True)
+    assert json.loads(navegador().get("/api/necesidades").get_data(as_text=True)) == []

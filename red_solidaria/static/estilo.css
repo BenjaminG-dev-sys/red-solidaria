@@ -37,3 +37,4 @@ textarea { min-height: 90px; }
 fieldset { border: 1px solid var(--borde); border-radius: 8px; }
 table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 1.5rem; }
 th, td { text-align: left; padding: .6rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+.rescate { background: #fff7e6; border: 1px solid #f3d9a4; border-radius: 12px; padding: .5rem 1rem 1rem; margin-bottom: 1.5rem; }

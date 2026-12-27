@@ -3,7 +3,9 @@
 from datetime import date
 from functools import wraps
 
-from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
+from urllib.parse import quote
+
+from flask import Blueprint, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
 from . import db
@@ -77,6 +79,31 @@ def _caduca() -> str | None:
     return fecha.isoformat()
 
 
+@bp.app_template_global()
+def enlace_whatsapp(texto: str, ruta: str) -> str:
+    """Enlace para compartir por WhatsApp sin cuenta ni API: abre WhatsApp con el mensaje listo."""
+    return "https://wa.me/?text=" + quote(f"{texto} {request.url_root.rstrip('/')}{ruta}")
+
+
+def _por_rescatar(con):
+    """Alimentos que caducan hoy o mañana, con la necesidad abierta que mejor les sirve."""
+    ofertas = [dict(f) for f in con.execute(
+        "SELECT o.*, u.nombre AS donante FROM ofertas o JOIN usuarios u ON u.id = o.donante_id "
+        "WHERE o.estado = 'disponible' AND o.caduca IS NOT NULL AND o.caduca BETWEEN date('now') AND date('now', '+1 day') "
+        "ORDER BY o.caduca"
+    )]
+    abiertas = [dict(f) for f in con.execute(
+        "SELECT n.*, u.nombre AS organizacion FROM necesidades n JOIN usuarios u ON u.id = n.organizacion_id "
+        "WHERE n.estado = 'abierta' AND u.verificada = 1"
+    )]
+    resultado = []
+    for oferta in ofertas:
+        mejores = sugerir([oferta], abiertas, limite=1)
+        destino = next((n for n in abiertas if mejores and n["id"] == mejores[0].necesidad_id), None)
+        resultado.append({"oferta": oferta, "necesidad": destino, "sugerencia": mejores[0] if mejores else None})
+    return resultado
+
+
 # ---------- Páginas públicas ----------
 
 @bp.get("/")
@@ -92,7 +119,7 @@ def inicio():
         " (SELECT COUNT(*) FROM ofertas WHERE estado = 'entregada') AS entregadas,"
         " (SELECT COUNT(*) FROM usuarios WHERE rol = 'organizacion' AND verificada = 1) AS organizaciones"
     ).fetchone()
-    return render_template("inicio.html", impacto=impacto, totales=totales)
+    return render_template("inicio.html", impacto=impacto, totales=totales, rescatar=_por_rescatar(con))
 
 
 @bp.get("/ofertas")
@@ -128,6 +155,37 @@ def necesidades():
         valores,
     ).fetchall()
     return render_template("necesidades.html", necesidades=filas)
+
+
+# ---------- API pública (sin correos ni datos de contacto) ----------
+
+CAMPOS_PUBLICOS_OFERTA = ("id", "titulo", "descripcion", "categoria", "cantidad", "unidad", "zona", "caduca", "creada_en")
+CAMPOS_PUBLICOS_NECESIDAD = ("id", "titulo", "descripcion", "categoria", "cantidad", "unidad", "zona", "urgencia", "creada_en")
+
+
+def _json_publico(filas, campos, extra):
+    respuesta = jsonify([{**{c: f[c] for c in campos}, **{k: f[k] for k in extra}} for f in filas])
+    respuesta.headers["Access-Control-Allow-Origin"] = "*"
+    return respuesta
+
+
+@bp.get("/api/ofertas")
+def api_ofertas():
+    """Donaciones disponibles, para que otras apps, bots o mapas las muestren."""
+    filas = db.conectar().execute(
+        "SELECT o.*, u.nombre AS donante FROM ofertas o JOIN usuarios u ON u.id = o.donante_id "
+        "WHERE o.estado = 'disponible' AND (o.caduca IS NULL OR o.caduca >= date('now')) ORDER BY o.creada_en DESC"
+    ).fetchall()
+    return _json_publico(filas, CAMPOS_PUBLICOS_OFERTA, ("donante",))
+
+
+@bp.get("/api/necesidades")
+def api_necesidades():
+    filas = db.conectar().execute(
+        "SELECT n.*, u.nombre AS organizacion FROM necesidades n JOIN usuarios u ON u.id = n.organizacion_id "
+        "WHERE n.estado = 'abierta' AND u.verificada = 1 ORDER BY n.creada_en DESC"
+    ).fetchall()
+    return _json_publico(filas, CAMPOS_PUBLICOS_NECESIDAD, ("organizacion",))
 
 
 @bp.get("/privacidad")

@@ -19,6 +19,12 @@ publicado en [soluciones.redplanettribe.org](https://soluciones.redplanettribe.o
 - **Reservas y entregas**: la organización reserva una donación; solo entonces cada parte ve el
   correo de la otra para coordinar. Quien dona marca la entrega y la página de inicio muestra el
   impacto por categoría.
+- **Por rescatar**: la página de inicio muestra los alimentos que caducan hoy o mañana y a qué
+  organización le servirían más, para que no se desperdicien.
+- **Compartir por WhatsApp**: cada donación y cada necesidad tiene un botón que abre WhatsApp con el
+  mensaje listo para el grupo del barrio o de la fundación, sin cuentas ni APIs.
+- **API abierta**: `/api/ofertas` y `/api/necesidades` devuelven en JSON lo que está disponible, sin
+  correos ni datos de contacto, para que otras apps, bots o mapas lo muestren.
 - **Verificación**: una cuenta de administración confirma que cada organización existe antes de
   que pueda publicar necesidades o reservar.
 
@@ -75,7 +81,7 @@ pytest
 ```
 
 Las pruebas cubren el emparejamiento, el flujo completo (publicar, sugerir, reservar, entregar),
-que dos organizaciones no reserven lo mismo, permisos, validaciones, CSRF, escape de HTML,
+que dos organizaciones no reserven lo mismo, el rescate de comida, WhatsApp, la API pública, permisos, validaciones, CSRF, escape de HTML,
 redirecciones y los derechos de acceso y eliminación.
 
 ## Ponerla en internet
