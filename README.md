@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Logo de Red Solidaria Quito" width="160" />
+  <img src="https://raw.githubusercontent.com/juanmasvc-source/red-solidaria/main/assets/logo.svg" alt="Logo de Red Solidaria Quito" width="160" />
 </p>
 
 <h1 align="center">Red Solidaria Quito</h1>
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/capturas/inicio.png" alt="Página de inicio con los alimentos por rescatar y el impacto de la red" width="820" />
+  <img src="https://raw.githubusercontent.com/juanmasvc-source/red-solidaria/main/assets/capturas/inicio.png" alt="Página de inicio con los alimentos por rescatar y el impacto de la red" width="820" />
 </p>
 
 ## Para qué sirve
@@ -29,8 +29,8 @@ Las personas que reciben la ayuda no tienen cuenta ni aparecen en la app: solo t
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/capturas/sugerencias.png" alt="Sugerencias de donaciones para una organización, con puntaje y motivos" /></td>
-    <td width="50%"><img src="assets/capturas/donaciones.png" alt="Lista de donaciones disponibles con filtros y botón para compartir por WhatsApp" /></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/juanmasvc-source/red-solidaria/main/assets/capturas/sugerencias.png" alt="Sugerencias de donaciones para una organización, con puntaje y motivos" /></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/juanmasvc-source/red-solidaria/main/assets/capturas/donaciones.png" alt="Lista de donaciones disponibles con filtros y botón para compartir por WhatsApp" /></td>
   </tr>
   <tr>
     <td align="center">Sugerencias para una organización, con sus motivos</td>
