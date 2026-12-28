@@ -8,7 +8,7 @@ from urllib.parse import quote
 from flask import Blueprint, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
-from . import db
+from . import db, intentos
 from .emparejar import sugerir
 from .zonas import CATEGORIAS, TIPOS_ORGANIZACION, URGENCIAS, ZONAS
 
@@ -231,10 +231,17 @@ def registro():
 def entrar():
     if request.method == "POST":
         correo = (request.form.get("correo") or "").strip().lower()
-        usuario = db.conectar().execute("SELECT * FROM usuarios WHERE correo = ?", (correo,)).fetchone()
-        if usuario is None or not check_password_hash(usuario["clave_hash"], request.form.get("clave", "")):
+        con = db.conectar()
+        if intentos.bloqueado(con, correo):
+            flash(f"Demasiados intentos fallidos. Espera {intentos.MINUTOS} minutos y vuelve a probar.")
+            return render_template("entrar.html"), 429
+        usuario = con.execute("SELECT * FROM usuarios WHERE correo = ?", (correo,)).fetchone()
+        clave_hash = usuario["clave_hash"] if usuario else intentos.HASH_FALSO
+        if not check_password_hash(clave_hash, request.form.get("clave", "")) or usuario is None:
+            intentos.registrar(con, correo)
             flash("Correo o contraseña incorrectos.")
             return render_template("entrar.html"), 400
+        intentos.olvidar(con, correo)
         session.clear()
         session["uid"] = usuario["id"]
         siguiente = request.args.get("siguiente", "")
