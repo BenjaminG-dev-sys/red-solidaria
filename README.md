@@ -11,6 +11,10 @@
   <a href="LICENSE">Licencia MIT</a>
 </p>
 
+<p align="center">
+  <img src="assets/capturas/inicio.png" alt="Página de inicio con los alimentos por rescatar y el impacto de la red" width="820" />
+</p>
+
 ## Para qué sirve
 
 - **Donantes** (restaurantes, tiendas, vecinos) publican qué tienen, cuánto, dónde y hasta cuándo sirve.
@@ -20,6 +24,21 @@
 - **Reservas, WhatsApp y API abierta** para coordinar la entrega y llegar a más gente.
 
 Las personas que reciben la ayuda no tienen cuenta ni aparecen en la app: solo trabajan las organizaciones que las atienden.
+
+## Cómo se ve
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/capturas/sugerencias.png" alt="Sugerencias de donaciones para una organización, con puntaje y motivos" /></td>
+    <td width="50%"><img src="assets/capturas/donaciones.png" alt="Lista de donaciones disponibles con filtros y botón para compartir por WhatsApp" /></td>
+  </tr>
+  <tr>
+    <td align="center">Sugerencias para una organización, con sus motivos</td>
+    <td align="center">Donaciones disponibles, listas para compartir por WhatsApp</td>
+  </tr>
+</table>
+
+<sub>Capturas con los datos de ejemplo de la app (organizaciones y donantes inventados).</sub>
 
 ## Cómo correrla en tu computadora
 
