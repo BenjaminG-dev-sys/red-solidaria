@@ -1,46 +1,25 @@
-# Red Solidaria Quito
+<p align="center">
+  <img src="assets/logo.svg" alt="Logo de Red Solidaria Quito" width="160" />
+</p>
 
-Una aplicación web que conecta lo que a alguien le sobra con lo que a una organización le falta.
-Restaurantes, empresas, tiendas y vecinos publican lo que pueden donar; fundaciones, comedores,
-albergues y organizaciones barriales verificadas publican lo que necesitan. La aplicación sugiere
-quién puede ayudar a quién según la categoría, la cercanía, la urgencia y la fecha de caducidad.
+<h1 align="center">Red Solidaria Quito</h1>
 
-Responde al problema
-["Falta una red solidaria que conecte recursos disponibles con niños, familias vulnerables y personas sin hogar"](https://soluciones.redplanettribe.org/problemas/14-falta-una-red-solidaria-que-conecte-recursos-disponibles-con)
-publicado en [soluciones.redplanettribe.org](https://soluciones.redplanettribe.org).
+<p align="center"><b>Conecta lo que a alguien le sobra con lo que a una organización le falta: donaciones de comida, ropa y más, para fundaciones, comedores y albergues de Quito.</b></p>
 
-## Qué hace
+<p align="center">
+  <a href="#cómo-correrla-en-tu-computadora">Cómo correrla</a> ·
+  <a href="LICENSE">Licencia MIT</a>
+</p>
 
-- **Donaciones**: quien dona publica qué tiene, cuánto, en qué zona de Quito y hasta cuándo sirve
-  (importante para alimentos).
-- **Necesidades**: las organizaciones publican lo que necesitan y qué tan urgente es.
-- **Sugerencias**: para cada necesidad, la aplicación ordena las donaciones que sirven, con un
-  puntaje y sus motivos ("a unos 6 km", "necesidad urgente", "caduca pronto").
-- **Reservas y entregas**: la organización reserva una donación; solo entonces cada parte ve el
-  correo de la otra para coordinar. Quien dona marca la entrega y la página de inicio muestra el
-  impacto por categoría.
-- **Por rescatar**: la página de inicio muestra los alimentos que caducan hoy o mañana y a qué
-  organización le servirían más, para que no se desperdicien.
-- **Compartir por WhatsApp**: cada donación y cada necesidad tiene un botón que abre WhatsApp con el
-  mensaje listo para el grupo del barrio o de la fundación, sin cuentas ni APIs.
-- **API abierta**: `/api/ofertas` y `/api/necesidades` devuelven en JSON lo que está disponible, sin
-  correos ni datos de contacto, para que otras apps, bots o mapas lo muestren.
-- **Verificación**: una cuenta de administración confirma que cada organización existe antes de
-  que pueda publicar necesidades o reservar.
+## Para qué sirve
 
-### Privacidad desde el diseño
+- **Donantes** (restaurantes, tiendas, vecinos) publican qué tienen, cuánto, dónde y hasta cuándo sirve.
+- **Organizaciones verificadas** publican lo que necesitan y qué tan urgente es.
+- **Sugerencias**: la app ordena qué donación sirve a quién, por categoría, cercanía, urgencia y caducidad.
+- **Por rescatar**: los alimentos que caducan hoy o mañana, para que no se desperdicien.
+- **Reservas, WhatsApp y API abierta** para coordinar la entrega y llegar a más gente.
 
-Las personas que reciben la ayuda **no tienen cuenta ni aparecen en la aplicación**: solo trabajan
-las organizaciones que las atienden. Así no se exponen datos de familias, niñas, niños ni
-personas sin hogar. Además:
-
-- Las contraseñas se guardan con hash, los formularios tienen protección CSRF y las cookies de
-  sesión son `HttpOnly`.
-- El correo de cada cuenta solo se muestra a la otra parte de una reserva.
-- Cada persona puede descargar sus datos en JSON y eliminar su cuenta desde su panel (derechos de
-  acceso, portabilidad y eliminación de la LOPDP).
-- Incluye una plantilla de política de privacidad en `/privacidad`, que quien instale la
-  aplicación debe completar.
+Las personas que reciben la ayuda no tienen cuenta ni aparecen en la app: solo trabajan las organizaciones que las atienden.
 
 ## Cómo correrla en tu computadora
 
@@ -73,18 +52,25 @@ Para crear la primera cuenta de administración de verdad:
 flask --app red_solidaria crear-admin
 ```
 
-## Pruebas
+<details>
+<summary><b>Privacidad desde el diseño</b></summary>
 
-```sh
-pip install -r requirements-dev.txt
-pytest
-```
+Las personas que reciben la ayuda **no tienen cuenta ni aparecen en la aplicación**: solo trabajan
+las organizaciones que las atienden. Así no se exponen datos de familias, niñas, niños ni
+personas sin hogar. Además:
 
-Las pruebas cubren el emparejamiento, el flujo completo (publicar, sugerir, reservar, entregar),
-que dos organizaciones no reserven lo mismo, el rescate de comida, WhatsApp, la API pública, permisos, validaciones, CSRF, escape de HTML,
-redirecciones y los derechos de acceso y eliminación.
+- Las contraseñas se guardan con hash, los formularios tienen protección CSRF y las cookies de
+  sesión son `HttpOnly`.
+- El correo de cada cuenta solo se muestra a la otra parte de una reserva.
+- Cada persona puede descargar sus datos en JSON y eliminar su cuenta desde su panel (derechos de
+  acceso, portabilidad y eliminación de la LOPDP).
+- Incluye una plantilla de política de privacidad en `/privacidad`, que quien instale la
+  aplicación debe completar.
 
-## Ponerla en internet
+</details>
+
+<details>
+<summary><b>Ponerla en internet</b></summary>
 
 La aplicación guarda todo en un archivo SQLite, así que no necesita una base de datos aparte.
 Para publicarla hace falta un servicio de hosting que dé **un disco persistente** (por ejemplo,
@@ -106,7 +92,10 @@ Variables de entorno:
 Antes de abrirla al público: completa la política de privacidad con los datos de quien la
 administra y define cómo vas a verificar a las organizaciones.
 
-## Límites y próximos pasos
+</details>
+
+<details>
+<summary><b>Límites y próximos pasos</b></summary>
 
 - La cercanía usa el centro aproximado de las 9 administraciones zonales de Quito
   (`red_solidaria/zonas.py`), no direcciones exactas. Agregar parroquias u otras ciudades es
@@ -116,6 +105,22 @@ administra y define cómo vas a verificar a las organizaciones.
 - La verificación de organizaciones es manual.
 - SQLite funciona bien para una ciudad; con mucho tráfico convendría PostgreSQL.
 
-## Licencia
+</details>
 
-[MIT](LICENSE).
+<details>
+<summary><b>Pruebas</b></summary>
+
+```sh
+pip install -r requirements-dev.txt
+pytest
+```
+
+Las pruebas cubren el emparejamiento, el flujo completo (publicar, sugerir, reservar, entregar),
+que dos organizaciones no reserven lo mismo, el rescate de comida, WhatsApp, la API pública, permisos, validaciones, CSRF, escape de HTML,
+redirecciones y los derechos de acceso y eliminación.
+
+</details>
+
+---
+
+Responde al problema ["Falta una red solidaria que conecte recursos disponibles con niños, familias vulnerables y personas sin hogar"](https://soluciones.redplanettribe.org/problemas/14-falta-una-red-solidaria-que-conecte-recursos-disponibles-con) de [soluciones.redplanettribe.org](https://soluciones.redplanettribe.org). Python con Flask y SQLite. Licencia [MIT](LICENSE).
